@@ -1,0 +1,32 @@
+# Control loop interval in seconds.
+interval_secs = 10
+# Explicit /dev/sgN devices; empty selects every discovered SA120.
+devices = []
+
+[curve]
+# Temperature thresholds in °C and requested fan codes (1–7).
+points = [[30.0, 1], [35.0, 2], [40.0, 3], [44.0, 4], [48.0, 5], [52.0, 6], [55.0, 7]]
+# Temperature margin below a threshold required before stepping down.
+hysteresis_c = 3.0
+# Healthy ticks below the hysteresis threshold before each step down.
+down_delay_ticks = 6
+
+[drives]
+# Include SMART drive temperatures in the control temperature.
+enabled = true
+# Add this offset to the highest drive temperature before control.
+weight_offset_c = 0.0
+
+[failsafe]
+# Critical temperature threshold in °C.
+crit_c = 58.0
+# Consecutive failed or missing SES temperature reads before max is requested.
+max_read_failures = 3
+# Treat a reported fan failure as a failsafe condition.
+fan_fail = true
+# Fan code requested during a healthy daemon shutdown (1–7).
+on_exit = 7
+
+[override]
+# Maximum accepted manual override duration in minutes.
+max_minutes = 240

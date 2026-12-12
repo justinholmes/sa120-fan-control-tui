@@ -1,0 +1,27 @@
+[package]
+name = "sa120-fan"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Fan control TUI, CLI and temperature-curve daemon for the Lenovo ThinkServer SA120 JBOD over SCSI Enclosure Services"
+repository = "https://github.com/justinholmes/sa120-fan-control-tui"
+readme = "README.md"
+keywords = ["ses", "scsi", "fan-control", "sa120", "tui"]
+categories = ["command-line-utilities", "hardware-support"]
+
+[dependencies]
+anyhow = "1.0.103"
+clap = { version = "4.6.0", features = ["derive"] }
+libc = "0.2.183"
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+signal-hook = "0.4"
+tempfile = "3"
+toml = "1"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"

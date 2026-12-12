@@ -1,0 +1,30 @@
+[Unit]
+Description=Lenovo ThinkServer SA120 fan control
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/sa120-fan daemon -c /etc/sa120-fan.toml
+ExecReload=/bin/kill -HUP $MAINPID
+# Crash recovery: if the daemon died, aborted or failed its shutdown verification,
+# force maximum fan speed. A clean stop keeps the daemon's own on_exit speed.
+ExecStopPost=/bin/sh -c '[ "$SERVICE_RESULT" = success ] || exec /usr/local/bin/sa120-fan set max --force'
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=sa120-fan
+RuntimeDirectoryMode=0755
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+DevicePolicy=closed
+DeviceAllow=char-sg rw
+DeviceAllow=block-sd rw
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=CAP_SYS_RAWIO CAP_DAC_OVERRIDE
+
+[Install]
+WantedBy=multi-user.target
