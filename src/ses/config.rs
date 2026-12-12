@@ -63,7 +63,7 @@ impl Config {
         let headers = take(&mut remaining, type_count * 4)
             .with_context(|| PageLengthError("truncated SES type descriptor headers".into()))?;
         let mut types = Vec::with_capacity(type_count);
-        for header in headers.chunks_exact(4) {
+        for header in headers.as_chunks::<4>().0 {
             let text = take(&mut remaining, usize::from(header[3]))
                 .with_context(|| PageLengthError("truncated SES type descriptor text".into()))?;
             types.push(TypeHeader {

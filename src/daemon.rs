@@ -1284,8 +1284,8 @@ mod tests {
             assert_eq!(state.decision.code, 3);
             assert!(state.degraded);
         }
-        for index in 0..2 {
-            shelf.daemon.io.esm[index].borrow_mut().pages.insert(
+        for esm in shelf.daemon.io.esm.iter().take(2) {
+            esm.borrow_mut().pages.insert(
                 2,
                 status_page(0, &[OK, [1, 0, 100, 0x23], OK, [1, 0, 0, 0]]),
             );

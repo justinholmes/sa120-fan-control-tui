@@ -113,8 +113,10 @@ impl Transport for FakeTransport {
             );
             for (request, readback) in control
                 .body
-                .chunks_exact(4)
-                .zip(status[8..].chunks_exact_mut(4))
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(status[8..].as_chunks_mut::<4>().0)
             {
                 let code = request[3] & 0x07;
                 if request[0] & 0x80 != 0 && code != 0 {
